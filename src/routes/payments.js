@@ -66,7 +66,7 @@ router.post('/initiate', async (req, res) => {
     const { data } = await axios.post(PESAPAL_BASE + '/api/Transactions/SubmitOrderRequest', {
       id: ref, currency: currency || 'GBP', amount,
       description: 'RideMate: ' + pickupAddr + ' → ' + destAddr,
-      callback_url: (process.env.FRONTEND_URL || 'https://ridemate-api.onrender.com') + '/api/payments/pesapal-callback',
+      callback_url: 'https://ridemate-server-26a6.onrender.com/api/payments/pesapal-callback',
       notification_id: ipnId,
       billing_address: {
         email_address: passengerEmail,
